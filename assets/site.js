@@ -1,0 +1,2 @@
+document.querySelector('.menu-btn')?.addEventListener('click',e=>{const n=document.querySelector('.nav');const o=n.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)});
+{const f=document.getElementById('coming');f?.addEventListener('submit',e=>{e.preventDefault();f.innerHTML='<h3>Thanks! We’ll look for you Sunday.</h3><p>Someone from The Way will reach out before then.</p>'})}
