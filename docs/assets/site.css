@@ -43,7 +43,7 @@ p{font-size:18px;line-height:1.65;color:var(--body)}
 .hero{display:grid;grid-template-columns:1fr minmax(320px,42%);min-height:calc(100vh - 84px);max-height:860px}
 .hero-text{padding:clamp(40px,7vw,96px) clamp(24px,5vw,64px) 64px max(24px,calc((100vw - 1200px)/2));display:flex;flex-direction:column;gap:26px;justify-content:center}
 .hero-photo{border-bottom-left-radius:220px;overflow:hidden}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero-photo img,.hero-photo video{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
 .actions{display:flex;gap:14px;flex-wrap:wrap}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:20px;box-shadow:0 1px 0 var(--line),0 12px 32px rgba(47,72,88,.07);max-width:640px;margin-top:12px}
 .facts div{padding:20px 24px;border-left:1px solid var(--line)}.facts div:first-child{border:0}
@@ -127,3 +127,4 @@ details p{margin-top:10px;font-size:16px}
 .quote{border-left:4px solid var(--gold);padding-left:22px;font-style:italic;font-size:19px;line-height:1.6}
 .give-r{padding:clamp(40px,6vw,80px) clamp(24px,5vw,80px);display:flex;flex-direction:column;gap:18px;justify-content:center;max-width:620px}
 @media (max-width:900px){.two,.faq,.feature,.give{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.people{gap:14px}}
+@media (prefers-reduced-motion:reduce){.hero-photo video{display:none}.hero-photo{background:url(img/building.jpg) 50% 40%/cover}}
