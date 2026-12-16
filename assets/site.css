@@ -40,9 +40,11 @@ p{font-size:18px;line-height:1.65;color:var(--body)}
 .card{background:#fff;border-radius:20px;padding:32px;box-shadow:0 1px 0 var(--line),0 12px 32px rgba(47,72,88,.07)}
 .link{font-weight:700;font-size:15px;color:var(--deep);display:inline-flex;gap:8px;align-items:center}
 /* hero */
-.hero{display:grid;grid-template-columns:1fr minmax(320px,42%);min-height:calc(100vh - 84px);max-height:860px}
-.hero-text{padding:clamp(40px,7vw,96px) clamp(24px,5vw,64px) 64px max(24px,calc((100vw - 1200px)/2));display:flex;flex-direction:column;gap:26px;justify-content:center}
-.hero-photo{border-bottom-left-radius:220px;overflow:hidden}
+.hero{position:relative;display:grid;min-height:calc(100vh - 84px);max-height:900px;color:#fff;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,43,51,.82) 0%,rgba(26,43,51,.55) 45%,rgba(26,43,51,.1) 80%);z-index:1}
+.hero .accent-text{color:var(--gold)}.hero p{color:#E8EEF0}.hero .eyebrow{color:var(--gold)}.hero .btn-ghost{color:#fff}.hero .facts{color:var(--ink)}
+.hero-text{max-width:calc(700px + max(24px,(100vw - 1200px)/2));position:relative;z-index:2;padding:clamp(40px,7vw,96px) clamp(24px,5vw,64px) 64px max(24px,calc((100vw - 1200px)/2));display:flex;flex-direction:column;gap:26px;justify-content:center}
+.hero-photo{position:absolute;inset:0}
 .hero-photo img,.hero-photo video{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 .actions{display:flex;gap:14px;flex-wrap:wrap}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:20px;box-shadow:0 1px 0 var(--line),0 12px 32px rgba(47,72,88,.07);max-width:640px;margin-top:12px}
@@ -86,9 +88,10 @@ p{font-size:18px;line-height:1.65;color:var(--body)}
  .nav a:not(.btn){padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
  .nav .btn{margin-top:16px}
  .logo img{width:190px}
- .hero{grid-template-columns:1fr;max-height:none;min-height:0}
- .hero-photo{order:-1;height:320px;border-bottom-left-radius:120px}
- .hero-text{padding:32px 24px 48px}
+ .hero{max-height:none;min-height:640px}
+ .hero::after{background:linear-gradient(180deg,rgba(26,43,51,.35),rgba(26,43,51,.85))}
+ .hero-text{justify-content:flex-end}
+ .hero-text{max-width:none;padding:32px 24px 48px}
  .facts{grid-template-columns:1fr}
  .facts div{border-left:0;border-top:1px solid var(--line)}
  .grid3,.split,.footer .cols{grid-template-columns:1fr}
