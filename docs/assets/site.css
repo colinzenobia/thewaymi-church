@@ -130,4 +130,43 @@ details p{margin-top:10px;font-size:16px}
 .quote{border-left:4px solid var(--gold);padding-left:22px;font-style:italic;font-size:19px;line-height:1.6}
 .give-r{padding:clamp(40px,6vw,80px) clamp(24px,5vw,80px);display:flex;flex-direction:column;gap:18px;justify-content:center;max-width:620px}
 @media (max-width:900px){.two,.faq,.feature,.give{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.people{gap:14px}}
+/* prayer & fasting */
+.pf-band{background:var(--navy);color:#fff;padding:clamp(44px,6vw,72px) 0;position:relative;overflow:hidden}
+.pf-band::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 120% at 100% 0,rgba(246,174,45,.18),transparent 60%)}
+.pf-inner{position:relative;display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}
+.pf-band .eyebrow{color:var(--gold)}.pf-band h2{font-size:clamp(36px,4.6vw,58px);margin:10px 0 6px}
+.pf-band p{color:#D6E4E8;max-width:560px}.pf-band .btn-ghost{color:#fff}
+.pf-theme{font-size:17px;letter-spacing:.04em;margin-bottom:12px}.pf-theme b{color:var(--gold);font-weight:700}
+.pf-band .actions{margin-top:26px}
+.pf-pillars{display:grid;gap:16px}
+.pf-pillars div{border:1.5px solid rgba(255,255,255,.18);border-radius:20px;padding:22px 26px;display:grid;gap:2px}
+.pf-pillars small{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--sky)}
+.pf-pillars b{font-size:30px;font-weight:800}.pf-pillars span{color:#D6E4E8;font-size:15px}
+.pf-head{background:var(--navy)}.pf-head .eyebrow{color:var(--gold)}.pf-head .pf-theme{color:#fff}
+.pf-num{font-weight:800;font-size:24px;color:var(--navy)}
+.pf-weeks{display:block;padding:clamp(56px,8vw,88px) 0}
+.pf-sched{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+.pf-sched>div{background:rgba(255,255,255,.06);border-radius:20px;padding:28px}
+.pf-sched h3{color:#fff;margin-bottom:6px}.pf-sched p{font-size:16px}
+.pf-sched ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pf-sched li{background:var(--gold);color:var(--navy);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px}
+.pf-mode{display:inline-flex;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px;margin-bottom:16px}
+.pf-mode button{font-family:inherit;font-weight:700;font-size:14px;border:0;background:none;padding:10px 20px;border-radius:999px;cursor:pointer;color:var(--body)}
+.pf-mode button.on[data-mode=pray]{background:var(--teal);color:#fff}.pf-mode button.on[data-mode=fast]{background:var(--gold);color:var(--navy)}
+.pf-cal{padding:22px}
+.pf-cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:14px;color:var(--body);flex-wrap:wrap;gap:8px}
+.pf-cal-head b{font-size:17px;color:var(--ink)}
+.k{display:inline-block;width:12px;height:12px;border-radius:4px;margin:0 6px 0 12px;vertical-align:-1px}.k.pray{background:var(--teal)}.k.fast{background:var(--gold)}
+.pf-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.pf-wd{text-align:center;font-size:12px;font-weight:700;color:var(--body);padding-bottom:4px}
+.pf-day{font-family:inherit;aspect-ratio:1/1;border:1.5px solid var(--line);background:var(--cream);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);padding:2px}
+.pf-day b{font-size:16px}.pf-day em{font-style:normal;font-size:10px;font-weight:700;color:var(--deep);white-space:nowrap}
+.pf-day:hover{border-color:var(--teal)}.pf-day.off{opacity:.35;cursor:default}
+.pf-day.sun,.pf-day.wed{border-color:var(--sky)}
+.pf-day.pray{background:var(--teal);border-color:var(--teal);color:#fff}.pf-day.pray em{color:#fff}
+.pf-day.fast{background:var(--gold);border-color:var(--gold)}
+.pf-day.pray.fast{background:linear-gradient(135deg,var(--teal) 50%,var(--gold) 50%);color:#fff}
+.pf-check{display:flex;gap:10px;align-items:center;font-weight:600!important;letter-spacing:0!important;color:var(--body)!important;font-size:15px!important}
+.pf-check input{width:18px;height:18px;accent-color:var(--teal)}
+@media (max-width:900px){.pf-inner,.pf-sched{grid-template-columns:1fr;gap:28px}.pf-day em{display:none}.pf-cal{padding:16px}}
 @media (prefers-reduced-motion:reduce){.hero-photo video{display:none}.hero-photo{background:url(img/building.jpg) 50% 40%/cover}}
