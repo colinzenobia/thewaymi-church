@@ -181,4 +181,8 @@ details p{margin-top:10px;font-size:16px}
 .pf-qlist span{font-size:13px;font-weight:800;letter-spacing:.2em;color:var(--teal)}
 .pf-art{background:radial-gradient(circle at 50% 45%,rgba(246,174,45,.35),transparent 60%),var(--navy)}
 @media (max-width:900px){.pf-qlist{grid-template-columns:1fr 1fr}}
+.tagline-band{background:var(--teal);color:#fff;padding:clamp(40px,6vw,72px) 0;text-align:center}
+.tagline-band .tl{font-weight:800;font-size:clamp(30px,5.2vw,68px);letter-spacing:.04em;text-transform:uppercase;line-height:1.1;color:#fff}
+.tagline-band .tl span{white-space:nowrap}.tagline-band .tl span:nth-child(2){color:var(--gold)}
+.tagline-band .ref{margin-top:14px;font-size:15px;letter-spacing:.08em;color:#EAF5F9}
 @media (prefers-reduced-motion:reduce){.hero-photo video{display:none}.hero-photo{background:url(img/building.jpg) 50% 40%/cover}}
