@@ -14,8 +14,8 @@ FB='<svg viewBox="0 0 24 24"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2h-2.6C11.
 FOOTER=f'''<footer class="footer"><div class="wrap cols">
 <div><img src="assets/img/logo-banner-white.png" alt="The Way Church. The Way, The Truth, The Life." width="300"></div>
 <div><h4>VISIT</h4><p>Sundays at 11:15 AM<br>1875 Hudson Street<br>Muskegon, MI</p></div>
-<div><h4>EXPLORE</h4><ul>{''.join(f'<li><a href="{h}">{t}</a></li>' for h,t in NAV)}<li><a href="give.html">Give</a></li></ul></div>
-<div><h4>CONNECT</h4><p><span class="todo">[Phone]</span><br><span class="todo">[Email]</span></p>
+<div><h4>EXPLORE</h4><ul>{''.join(f'<li><a href="{h}">{t}</a></li>' for h,t in NAV)}<li><a href="give.html">Give</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h4>CONNECT</h4><p><a href="tel:+12317590173">(231) 759-0173</a><br><a href="contact.html">Send us a message</a></p>
 <div class="social"><a href="https://www.instagram.com/thewaymi.church" aria-label="Instagram">{IG}</a><a href="https://www.facebook.com/thewaymi" aria-label="Facebook">{FB}</a></div></div>
 </div><div class="base"><div class="wrap"><span>© 2026 The Way Church</span><span>The Way — The Truth — The Life</span></div></div></footer>'''
 SEARCH='<meta name="claude:search" content="A working website preview for a church in Muskegon, Michigan, with pages for planning a visit, about the pastors, ministries, events, watching sermons and giving. Teal, gold and slate colors with Montserrat type, building and pastor photos, and a phone-friendly menu.">'
