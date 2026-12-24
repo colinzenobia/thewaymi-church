@@ -1,4 +1,4 @@
-import pathlib,re
+import pathlib,re,hashlib
 root=pathlib.Path(__file__).parent
 NAV=[('visit.html','Plan a Visit'),('about.html','About'),('ministries.html','Ministries'),('events.html','Events'),('watch.html','Watch')]
 def header(cur):
@@ -19,6 +19,7 @@ FOOTER=f'''<footer class="footer"><div class="wrap cols">
 <div class="social"><a href="https://www.instagram.com/thewaymi.church" aria-label="Instagram">{IG}</a><a href="https://www.facebook.com/thewaymi" aria-label="Facebook">{FB}</a></div></div>
 </div><div class="base"><div class="wrap"><span>© 2026 The Way Church</span><span>The Way — The Truth — The Life</span></div></div></footer>'''
 SEARCH='<meta name="claude:search" content="A working website preview for a church in Muskegon, Michigan, with pages for planning a visit, about the pastors, ministries, events, watching sermons and giving. Teal, gold and slate colors with Montserrat type, building and pastor photos, and a phone-friendly menu.">'
+V=hashlib.md5((root/'assets/site.css').read_bytes()+(root/'assets/site.js').read_bytes()).hexdigest()[:8]
 for src in sorted((root/'src').glob('*.html')):
     body=src.read_text()
     m=re.match(r'<!--\s*title:(.*?)\|desc:(.*?)-->\n',body); title,desc=m.group(1).strip(),m.group(2).strip(); body=body[m.end():]
@@ -26,7 +27,7 @@ for src in sorted((root/'src').glob('*.html')):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>{SEARCH if src.name=='index.html' else ''}<meta name="color-scheme" content="light"><meta name="description" content="{desc}">
 <link rel="icon" href="assets/img/favicon.png"><link rel="preload" href="assets/fonts/mont.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v={V}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="assets/img/building.jpg">
 </head><body>
 {header(src.name)}
@@ -34,7 +35,7 @@ for src in sorted((root/'src').glob('*.html')):
 {body}
 </main>
 {FOOTER}
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v={V}"></script>
 </body></html>'''
     (root/'docs'/src.name).parent.mkdir(exist_ok=True)
     (root/'docs'/src.name).write_text(html)
