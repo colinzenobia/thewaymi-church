@@ -184,6 +184,7 @@ details p{margin-top:10px;font-size:16px}
 .facts-wide{max-width:700px}@media (min-width:761px){.facts-wide{grid-template-columns:1fr 1fr 1.6fr}}
 .pastors-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:20px}.pastors-photo figcaption{margin-top:16px;font-weight:700;font-size:clamp(22px,2.2vw,28px);line-height:1.2}.pastors-photo+p{margin-top:-14px}
 @media (min-width:761px){.believe-h{margin-top:49px}}
+.pf-page .eyebrow+h2{margin-top:8px}.pf-page h2+.bar{margin:18px 0 28px}
 .hero-verse{margin-top:22px;font-size:13px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.85)}
 .hero-verse span{color:var(--gold);margin-left:.6em;padding-left:.9em;border-left:1px solid rgba(255,255,255,.4)}
 @media (max-width:520px){.hero-verse{font-size:11px;letter-spacing:.14em}}
