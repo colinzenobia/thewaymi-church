@@ -174,4 +174,5 @@ details p{margin-top:10px;font-size:16px}
 .photo-band figcaption{position:absolute;left:max(24px,calc((100% - 1200px)/2));bottom:24px;background:var(--navy);color:#fff;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;padding:10px 18px;border-radius:999px}
 .story-img{margin:-32px -32px 22px;width:calc(100% + 64px);max-width:none;aspect-ratio:16/10;object-fit:cover}
 .pf-head-photo{background:linear-gradient(90deg,rgba(10,44,56,.96) 35%,rgba(10,44,56,.72)),url(img/sunday-1.jpg) center 35%/cover}
+.video-photo{gap:14px;color:#fff}.watch-label{margin-bottom:22px;font-weight:700;font-size:16px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 @media (prefers-reduced-motion:reduce){.hero-photo video{display:none}.hero-photo{background:url(img/building.jpg) 50% 40%/cover}}
