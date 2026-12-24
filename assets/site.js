@@ -2,10 +2,11 @@
 const FORM_ENDPOINT='https://formsubmit.co/ajax/pastorz@thewaymi.com';
 function sendForm(f,subject,okHtml){const btn=f.querySelector('button[type=submit]');const data=Object.fromEntries(new FormData(f));
  data._subject=subject;data._template='table';if(data.email)data._replyto=data.email;btn.disabled=true;btn.textContent='Sending…';
- fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
- .then(r=>r.ok?r.json():Promise.reject()).then(()=>{f.innerHTML=okHtml}).catch(()=>{btn.disabled=false;btn.textContent='Try again';
-  let m=f.querySelector('.form-err');if(!m){m=document.createElement('p');m.className='form-err';m.style.cssText='font-size:14px;color:#9E1B32';f.appendChild(m)}
-  m.textContent='Sorry, that didn’t go through. Please try again or call (231) 759-0173.'})}
+ // If the quick send is slow or blocked, fall back to a normal form post, which shows FormSubmit's own page.
+ const fallback=()=>{['_subject','_template'].forEach(k=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=data[k];f.appendChild(i)});HTMLFormElement.prototype.submit.call(f)};
+ const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),12000);
+ fetch(FORM_ENDPOINT,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+ .then(r=>r.json()).then(j=>{clearTimeout(t);if(String(j.success)==='true'){f.innerHTML=okHtml}else{fallback()}}).catch(()=>{clearTimeout(t);fallback()})}
 document.querySelector('.menu-btn')?.addEventListener('click',e=>{const n=document.querySelector('.nav');const o=n.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)});
 {const f=document.getElementById('coming');f?.addEventListener('submit',e=>{e.preventDefault();sendForm(f,'New visitor: planning to visit The Way','<h3>Thanks! We’ll look for you Sunday.</h3><p>Someone from The Way will reach out before then.</p>')})}
 {const b=document.querySelector('[data-until]');if(b&&new Date()>=new Date(b.dataset.until+'T00:00:00'))b.remove()}
