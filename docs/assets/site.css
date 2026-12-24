@@ -169,4 +169,9 @@ details p{margin-top:10px;font-size:16px}
 .pf-check{display:flex;gap:10px;align-items:center;font-weight:600!important;letter-spacing:0!important;color:var(--body)!important;font-size:15px!important}
 .pf-check input{width:18px;height:18px;accent-color:var(--teal)}
 @media (max-width:900px){.pf-inner,.pf-sched{grid-template-columns:1fr;gap:28px}.pf-day em{display:none}.pf-cal{padding:16px}}
+.video-photo{background:linear-gradient(rgba(10,44,56,.35),rgba(10,44,56,.55)),url(img/sunday-2.jpg) center/cover;align-items:flex-end;justify-content:flex-start;padding:24px}.video-photo .play{width:68px;height:68px}
+.photo-band{position:relative;margin:0}.photo-band img{width:100%;height:clamp(260px,38vw,520px);object-fit:cover;object-position:50% 40%}
+.photo-band figcaption{position:absolute;left:max(24px,calc((100% - 1200px)/2));bottom:24px;background:var(--navy);color:#fff;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;padding:10px 18px;border-radius:999px}
+.story-img{margin:-32px -32px 22px;width:calc(100% + 64px);max-width:none;aspect-ratio:16/10;object-fit:cover}
+.pf-head-photo{background:linear-gradient(90deg,rgba(10,44,56,.96) 35%,rgba(10,44,56,.72)),url(img/sunday-1.jpg) center 35%/cover}
 @media (prefers-reduced-motion:reduce){.hero-photo video{display:none}.hero-photo{background:url(img/building.jpg) 50% 40%/cover}}
