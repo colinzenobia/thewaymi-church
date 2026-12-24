@@ -175,4 +175,5 @@ details p{margin-top:10px;font-size:16px}
 .story-img{margin:-32px -32px 22px;width:calc(100% + 64px);max-width:none;aspect-ratio:16/10;object-fit:cover}
 .pf-head-photo{background:linear-gradient(90deg,rgba(10,44,56,.96) 35%,rgba(10,44,56,.72)),url(img/sunday-1.jpg) center 35%/cover}
 .video-photo{gap:14px;color:#fff}.watch-label{margin-bottom:22px;font-weight:700;font-size:16px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.grid3 .icon svg{width:32px;height:32px}
 @media (prefers-reduced-motion:reduce){.hero-photo video{display:none}.hero-photo{background:url(img/building.jpg) 50% 40%/cover}}
