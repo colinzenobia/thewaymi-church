@@ -194,6 +194,14 @@ details p{margin-top:10px;font-size:16px}
  .feature-art small{letter-spacing:.3em;font-size:13px}
  .feature-text{padding:28px 24px}
 }
+.pf-every{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 16px}.pf-every span{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--deep);margin-right:6px}
+.pf-every button{font-family:inherit;font-weight:700;font-size:13px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.pf-sign:not([data-mode=fast]) .pf-every button.on{background:var(--teal);border-color:var(--teal);color:#fff}.pf-sign[data-mode=fast] .pf-every button.on{background:var(--gold);border-color:var(--gold)}
+.pf-picked{display:flex;flex-wrap:wrap;gap:6px;min-height:48px;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--cream);margin-bottom:6px}
+.pf-picked.empty{color:var(--body);font-size:14px;align-items:center;padding-left:14px}
+.pf-picked .chip{font-size:13px;font-weight:700;border-radius:999px;padding:5px 10px}.chip.pray{background:var(--teal);color:#fff}.chip.fast{background:var(--gold);color:var(--navy)}
+.pf-err{color:#B3261E;font-weight:700;font-size:14px;margin:4px 0}
+@media (max-width:520px){.pf-every{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.pf-every span{grid-column:1/-1;margin:0 0 2px}.pf-every button{padding:8px 0;font-size:12px}}
 .hero-verse{margin-top:22px;font-size:13px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.85)}
 .hero-verse span{color:var(--gold);margin-left:.6em;padding-left:.9em;border-left:1px solid rgba(255,255,255,.4)}
 @media (max-width:520px){.hero-verse{font-size:11px;letter-spacing:.14em}}
