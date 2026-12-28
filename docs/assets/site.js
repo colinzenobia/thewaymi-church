@@ -1,5 +1,5 @@
 document.querySelector('.menu-btn')?.addEventListener('click',e=>{const n=document.querySelector('.nav');const o=n.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)});
-{const b=document.querySelector('[data-until]');if(b&&new Date()>=new Date(b.dataset.until+'T00:00:00'))b.remove()}
+document.querySelectorAll('[data-until]').forEach(b=>{if(new Date()>=new Date(b.dataset.until+'T00:00:00'))b.remove()});
 {const f=document.getElementById('pf-form');if(f){let mode='pray';const picks={pray:new Set(),fast:new Set()};const out={pray:f.querySelector('#pf-p'),fast:f.querySelector('#pf-f')};
 const days=[...document.querySelectorAll('.pf-day[data-date]')];const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const lab=d=>{const x=new Date(d+'T12:00:00');return WD[x.getDay()]+' Jan '+x.getDate()};
