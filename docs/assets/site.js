@@ -18,3 +18,23 @@ f.addEventListener('submit',e=>{e.preventDefault();if(!picks.pray.size&&!picks.f
  const g=new URLSearchParams({'entry.71158257':v('name'),'entry.588913097':v('phone'),'entry.1669747294':v('email'),'entry.988158009':list('pray').join(', '),'entry.413201421':list('fast').join(', '),'entry.1571534629':t.value?t.options[t.selectedIndex].text:'','entry.1920448391':f.elements['text_reminder'].checked?'Yes':'No'});
  const done=()=>{location.href='thanks.html?f=prayer'};
  Promise.race([fetch('https://docs.google.com/forms/d/e/1FAIpQLSdDSgG76Ttv5J4UscYPe8bjXGfIeG7P-AqSw5X0eQfR7efIWw/formResponse',{method:'POST',mode:'no-cors',keepalive:true,body:g}),new Promise(r=>setTimeout(r,4000))]).then(done,done)})}}
+
+{const c=document.getElementById('mcal');if(c){
+ // Regular gatherings + special events. Add a date to "off" to mark a cancelled service.
+ const SPEC={'2026-12-31':['7 PM','Game Night'],'2027-01-02':['Jan 2–31','Prayer & Fasting']};
+ const OFF={'2026-12-30':1};
+ const MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ const now=new Date();let [y,m]=c.dataset.start.split('-').map(Number);m--;const nowM=now.getFullYear()*12+now.getMonth();if(nowM>y*12+m){y=now.getFullYear();m=now.getMonth()}
+ const pad=n=>String(n).padStart(2,'0');
+ const draw=()=>{c.querySelector('.mcal-title').textContent=MO[m]+' '+y;const g=c.querySelector('.mcal-grid');g.innerHTML='';
+  'Sun Mon Tue Wed Thu Fri Sat'.split(' ').forEach(d=>{const s=document.createElement('span');s.className='mcal-wd';s.textContent=d;g.appendChild(s)});
+  const first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
+  for(let i=0;i<first;i++){const s=document.createElement('span');s.className='mcal-blank';g.appendChild(s)}
+  for(let d=1;d<=n;d++){const key=y+'-'+pad(m+1)+'-'+pad(d),wd=new Date(y,m,d).getDay(),ev=[];
+   if(wd===0)ev.push(['sun','11:15 AM','Sunday Service']);
+   if(wd===3)ev.push(['wed','7 PM',(m===0?'Prayer Night':'Midweek Service')]);
+   if(SPEC[key])ev.push(['spec',...SPEC[key]]);
+   const cell=document.createElement('div');cell.className='mcal-day'+(ev.length?' has':'')+(new Date(y,m,d+1)<=now?' past':'');
+   cell.innerHTML='<b>'+d+'<small> '+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][wd]+'</small></b>'+ev.map(([k,t,l])=>{const o=OFF[key]&&k!=='spec';return '<span class="ev '+k+(o?' off':'')+'"><em>'+(o?'Cancelled':t)+'</em> '+l+'</span>'}).join('');
+   g.appendChild(cell)}};
+ c.querySelectorAll('.mcal-nav').forEach(b=>b.addEventListener('click',()=>{m+=+b.dataset.step;if(m<0){m=11;y--}if(m>11){m=0;y++}draw()}));draw()}}
