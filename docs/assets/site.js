@@ -40,4 +40,22 @@ f.addEventListener('submit',e=>{e.preventDefault();if(!picks.pray.size&&!picks.f
    const cell=document.createElement('div');cell.className='mcal-day'+(ev.length?' has':'')+(new Date(y,m,d+1)<=now?' past':'');
    cell.innerHTML='<b>'+d+'<small> '+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][wd]+'</small></b>'+ev.map(([k,t,l])=>{const o=OFF[key]&&k!=='spec';return '<span class="ev '+k+(o?' off':'')+'"><em>'+(o?'Cancelled':t)+'</em> '+l+'</span>'}).join('');
    g.appendChild(cell)}};
- c.querySelectorAll('.mcal-nav').forEach(b=>b.addEventListener('click',()=>{m+=+b.dataset.step;if(m<0){m=11;y--}if(m>11){m=0;y++}draw()}));draw()}}
+ const still=matchMedia('(prefers-reduced-motion: reduce)');
+ // Month change: the grid leaves the way the arrow points and the next month comes in from the other side.
+ c.querySelectorAll('.mcal-nav').forEach(b=>b.addEventListener('click',()=>{const dir=+b.dataset.step,g=c.querySelector('.mcal-grid'),go=()=>{m+=dir;if(m<0){m=11;y--}if(m>11){m=0;y++}draw()};
+  if(still.matches||!g.animate){go();return}
+  g.getAnimations().forEach(a=>a.finish());
+  g.animate([{transform:'none',opacity:1},{transform:'translateX('+(-dir*40)+'px)',opacity:0}],{duration:140,easing:'cubic-bezier(.4,0,1,1)'}).finished.then(()=>{go();
+   g.animate([{transform:'translateX('+(dir*40)+'px)',opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.16,1,.3,1)'})})}));draw()}}
+
+{const c=document.querySelector('.pf-count');if(c){
+ // Real count from the calendar: days to go before Jan 2, then "Day N of 30", counting up once when seen.
+ const [y,m,d]=c.dataset.start.split('-').map(Number),N=+c.dataset.days,s=new Date(y,m-1,d),n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+ const diff=Math.round((t-s)/864e5),sm=c.querySelector('small'),b=c.querySelector('b'),seg=c.querySelector('.pf-seg');
+ seg.innerHTML='<i></i>'.repeat(N);const bars=[...seg.children];const fill=k=>bars.forEach((e,i)=>e.classList.toggle('on',i<k));
+ if(diff<0){const left=-diff;sm.textContent='Starts Saturday, Jan 2';b.textContent=left===1?'Starts tomorrow':left+' days to go';fill(0)}
+ else if(diff<N){const day=diff+1;sm.textContent='Today';const set=k=>{b.textContent='Day '+k+' of '+N;fill(k)};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.IntersectionObserver){set(day)}else{set(1);
+   const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();const t0=performance.now(),D=Math.min(1400,300+day*40);
+    const step=now=>{const p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3);set(Math.max(1,Math.round(e*day)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)},{threshold:.6});io.observe(c)}}
+ else{sm.textContent='Thank you';b.textContent='30 days complete';fill(N)}}}
