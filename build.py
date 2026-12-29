@@ -4,7 +4,7 @@ NAV=[('visit.html','Plan a Visit'),('about.html','About'),('ministries.html','Mi
 def header(cur):
     links=''.join(f'<a href="{h}"{" aria-current=\"page\"" if h==cur else ""}>{t}</a>' for h,t in NAV)
     return f'''<a class="skip" href="#main">Skip to content</a>
-<header class="header"><div class="wrap">
+<header class="header{" masthead" if cur=="index.html" else ""}"><div class="wrap">
 <a class="logo" href="index.html" aria-label="The Way Church home"><img src="assets/img/logo-wide.png" alt="The Way Church" width="230" height="37"></a>
 <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav class="nav" aria-label="Main">{links}<a class="btn btn-teal btn-sm" href="give.html">Give</a></nav>

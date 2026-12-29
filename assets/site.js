@@ -59,3 +59,7 @@ f.addEventListener('submit',e=>{e.preventDefault();if(!picks.pray.size&&!picks.f
    const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();const t0=performance.now(),D=Math.min(1400,300+day*40);
     const step=now=>{const p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3);set(Math.max(1,Math.round(e*day)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)},{threshold:.6});io.observe(c)}}
  else{sm.textContent='Thank you';b.textContent='30 days complete';fill(N)}}}
+
+{const bar=document.querySelector('.visit-bar'),hero=document.querySelector('.mq');if(bar&&hero&&window.IntersectionObserver){
+ // The visit bar: Sunday's time and the address stay in reach once the opening screen has scrolled away.
+ bar.hidden=false;const io=new IntersectionObserver(es=>bar.classList.toggle('on',!es[0].isIntersecting),{threshold:0});io.observe(hero)}}
