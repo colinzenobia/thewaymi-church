@@ -9,8 +9,11 @@ const paint=()=>{days.forEach(d=>{d.classList.toggle('pray',picks.pray.has(d.dat
  document.querySelectorAll('.pf-every button').forEach(b=>{const ds=days.filter(d=>new Date(d.dataset.date+'T12:00:00').getDay()==b.dataset.wd);b.classList.toggle('on',ds.length&&ds.every(d=>picks[mode].has(d.dataset.date)))});
  if(picks.pray.size||picks.fast.size)document.getElementById('pf-err').hidden=true};
 document.querySelectorAll('.pf-mode button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;f.dataset.mode=mode;document.querySelector('.pf-sign').dataset.mode=mode;document.querySelectorAll('.pf-mode button').forEach(x=>x.classList.toggle('on',x===b));paint()}));
-days.forEach(d=>d.addEventListener('click',()=>{const s=picks[mode],v=d.dataset.date;s.has(v)?s.delete(v):s.add(v);paint()}));
-document.querySelectorAll('.pf-every button').forEach(b=>b.addEventListener('click',()=>{const ds=days.filter(d=>new Date(d.dataset.date+'T12:00:00').getDay()==b.dataset.wd).map(d=>d.dataset.date);const s=picks[mode];const all=ds.every(v=>s.has(v));ds.forEach(v=>all?s.delete(v):s.add(v));paint()}));
+// Fill cascade: each changed day pops in turn, 45ms apart (CSS does the 220ms fill).
+const pop=(els)=>{els.forEach((d,i)=>{d.style.transitionDelay=d.style.animationDelay=(i*45)+'ms';d.classList.remove('pop');void d.offsetWidth;d.classList.add('pop')});
+ clearTimeout(pop.t);pop.t=setTimeout(()=>els.forEach(d=>{d.style.transitionDelay=d.style.animationDelay='';d.classList.remove('pop')}),els.length*45+300)};
+days.forEach(d=>d.addEventListener('click',()=>{const s=picks[mode],v=d.dataset.date;s.has(v)?s.delete(v):s.add(v);pop([d]);paint()}));
+document.querySelectorAll('.pf-every button').forEach(b=>b.addEventListener('click',()=>{const ds=days.filter(d=>new Date(d.dataset.date+'T12:00:00').getDay()==b.dataset.wd).map(d=>d.dataset.date);const s=picks[mode];const all=ds.every(v=>s.has(v));pop(days.filter(d=>ds.includes(d.dataset.date)&&s.has(d.dataset.date)===all));ds.forEach(v=>all?s.delete(v):s.add(v));paint()}));
 paint();
 f.addEventListener('submit',e=>{e.preventDefault();if(!picks.pray.size&&!picks.fast.size){const er=document.getElementById('pf-err');er.hidden=false;document.querySelector('.pf-cal').scrollIntoView({behavior:'smooth',block:'center'});return}f.querySelector('button[type=submit]').textContent='Sending…';
  // Sign-ups go to the church's Google Form (responses sheet + email notifications from Google).

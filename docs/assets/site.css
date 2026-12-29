@@ -224,6 +224,9 @@ details p{margin-top:10px;font-size:16px}
  .mcal-day{min-height:0;display:grid;grid-template-columns:84px 1fr;align-items:center;gap:6px 8px;padding:12px 14px}.mcal-day>b{grid-row:1}.mcal-day .ev{grid-column:2}.mcal-day.past{display:none}.mcal-day>b small{display:inline;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--deep)}
  .mcal-day .ev{font-size:13px;padding:6px 10px}}
 .week-color .card{background:var(--teal);color:#fff;box-shadow:none}.week-color .card h3{color:#fff}.week-color .card p{color:rgba(255,255,255,.9)}.week-color .card .ev-det{color:var(--gold)!important}
+.pf-day{transition:background-color .22s cubic-bezier(.16,1,.3,1),border-color .22s cubic-bezier(.16,1,.3,1),color .22s}
+.pf-day.pop{animation:pfPop .22s cubic-bezier(.16,1,.3,1) both}@keyframes pfPop{40%{transform:scale(.92)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.pf-day{transition:none}.pf-day.pop{animation:none}}
 .hero-verse{margin-top:22px;font-size:13px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.85)}
 .hero-verse span{color:var(--gold);margin-left:.6em;padding-left:.9em;border-left:1px solid rgba(255,255,255,.4)}
 @media (max-width:520px){.hero-verse{font-size:11px;letter-spacing:.14em}}
