@@ -6,21 +6,21 @@
 .wd{display:inline-block;clip-path:inset(-.16em -.2em -.28em)}
 .wd>span{display:inline-block}
 [data-zoom],.roll-wrap{overflow:hidden}
-.mo [data-rise]:not(.go){visibility:hidden}
-.mo [data-rise].go .wd>span{animation:mRise 1.1s cubic-bezier(.16,1,.3,1) both}
-.mo [data-up]:not(.go),.mo [data-roll]:not(.go)>*{opacity:0}
-.mo [data-up].go{animation:mUp 1s cubic-bezier(.16,1,.3,1) both}
-.mo [data-zoom].go img,.mo [data-zoom].go video{animation:mZoom 2.2s cubic-bezier(.16,1,.3,1) both}
-.mo [data-roll].go>*{animation:mRoll 1.9s both}
+.js [data-rise]:not(.go){visibility:hidden}
+.js [data-rise].go .wd>span{animation:mRise 1.1s cubic-bezier(.16,1,.3,1) both}
+.js [data-up]:not(.go),.js [data-roll]:not(.go)>*{opacity:0}
+.js [data-up].go{animation:mUp 1s cubic-bezier(.16,1,.3,1) both}
+.js [data-zoom].go img,.js [data-zoom].go video{animation:mZoom 2.2s cubic-bezier(.16,1,.3,1) both}
+.js [data-roll].go>*{animation:mRoll 1.9s both}
 </style>
 <script>
 (function(){
   var d=document,h=d.documentElement;
   if(!window.IntersectionObserver)return;
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  h.classList.add("mo");
+  h.classList.add("js");
   var ok=false;
-  setTimeout(function(){if(!ok)h.classList.remove("mo")},4000); // failsafe: never leave content hidden
+  setTimeout(function(){if(!ok)h.classList.remove("js")},4000); // failsafe: never leave content hidden
   function split(el){
     var n=0;
     (function walk(p){
@@ -64,7 +64,7 @@
       addEventListener("scroll",function(){
         if(innerHeight+scrollY>=h.scrollHeight-4)q("[data-rise],[data-up],[data-zoom],[data-roll]",function(e){e.classList.add("go")});
       },{passive:true});
-    }catch(x){h.classList.remove("mo")}
+    }catch(x){h.classList.remove("js")}
   }
   if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",run);else run();
 })();

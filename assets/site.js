@@ -24,7 +24,7 @@ f.addEventListener('submit',e=>{e.preventDefault();if(!picks.pray.size&&!picks.f
 
 {const c=document.getElementById('mcal');if(c){
  // Regular gatherings + special events. Add a date to "off" to mark a cancelled service.
- const SPEC={'2026-12-31':['7 PM','Game Night'],'2027-01-02':['Jan 2–31','Prayer & Fasting']};
+ const SPEC={'2026-12-31':['7 PM','Game Night'],'2027-01-02':['Jan 2 to 31','Prayer & Fasting']};
  const OFF={'2026-12-30':1};
  const MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
  const now=new Date();let [y,m]=c.dataset.start.split('-').map(Number);m--;const nowM=now.getFullYear()*12+now.getMonth();if(nowM>y*12+m){y=now.getFullYear();m=now.getMonth()}

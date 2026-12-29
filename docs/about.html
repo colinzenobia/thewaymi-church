@@ -3,7 +3,7 @@
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>About | The Way Church</title><meta content="light" name="color-scheme"/><meta content="Meet our pastors, Frank and Karen Zenobia, and learn what The Way Church believes." name="description"/>
 <link href="assets/img/favicon.png" rel="icon"/><link as="font" crossorigin="" href="assets/fonts/mont.woff2" rel="preload" type="font/woff2"/>
-<link href="assets/site.css?v=8c595ff0" rel="stylesheet"/>
+<link href="assets/site.css?v=77f28888" rel="stylesheet"/>
 <meta content="About | The Way Church" property="og:title"/><meta content="Meet our pastors, Frank and Karen Zenobia, and learn what The Way Church believes." property="og:description"/><meta content="assets/img/building.jpg" property="og:image"/>
 <style>
 @keyframes mRise{0%{transform:translateY(125%)}}
@@ -13,21 +13,21 @@
 .wd{display:inline-block;clip-path:inset(-.16em -.2em -.28em)}
 .wd>span{display:inline-block}
 [data-zoom],.roll-wrap{overflow:hidden}
-.mo [data-rise]:not(.go){visibility:hidden}
-.mo [data-rise].go .wd>span{animation:mRise 1.1s cubic-bezier(.16,1,.3,1) both}
-.mo [data-up]:not(.go),.mo [data-roll]:not(.go)>*{opacity:0}
-.mo [data-up].go{animation:mUp 1s cubic-bezier(.16,1,.3,1) both}
-.mo [data-zoom].go img,.mo [data-zoom].go video{animation:mZoom 2.2s cubic-bezier(.16,1,.3,1) both}
-.mo [data-roll].go>*{animation:mRoll 1.9s both}
+.js [data-rise]:not(.go){visibility:hidden}
+.js [data-rise].go .wd>span{animation:mRise 1.1s cubic-bezier(.16,1,.3,1) both}
+.js [data-up]:not(.go),.js [data-roll]:not(.go)>*{opacity:0}
+.js [data-up].go{animation:mUp 1s cubic-bezier(.16,1,.3,1) both}
+.js [data-zoom].go img,.js [data-zoom].go video{animation:mZoom 2.2s cubic-bezier(.16,1,.3,1) both}
+.js [data-roll].go>*{animation:mRoll 1.9s both}
 </style>
 <script>
 (function(){
   var d=document,h=d.documentElement;
   if(!window.IntersectionObserver)return;
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  h.classList.add("mo");
+  h.classList.add("js");
   var ok=false;
-  setTimeout(function(){if(!ok)h.classList.remove("mo")},4000); // failsafe: never leave content hidden
+  setTimeout(function(){if(!ok)h.classList.remove("js")},4000); // failsafe: never leave content hidden
   function split(el){
     var n=0;
     (function walk(p){
@@ -71,7 +71,7 @@
       addEventListener("scroll",function(){
         if(innerHeight+scrollY>=h.scrollHeight-4)q("[data-rise],[data-up],[data-zoom],[data-roll]",function(e){e.classList.add("go")});
       },{passive:true});
-    }catch(x){h.classList.remove("mo")}
+    }catch(x){h.classList.remove("js")}
   }
   if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",run);else run();
 })();
@@ -86,8 +86,8 @@
 <main id="main">
 <section class="section"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:64px">
 <div style="display:flex;flex-direction:column;gap:24px">
-<div class="ttl"><p class="eyebrow" data-up="">About The Way</p><h2 data-rise="">Pointing people to Jesus, the Way, the Truth and the Life.</h2><div class="bar"></div></div>
-<figure class="pastors-photo" data-up="" data-zoom=""><img alt="Frank and Karen Zenobia" src="assets/img/pastors.jpg"/><figcaption><span class="eyebrow" style="display:block;margin-bottom:6px">Our Pastors</span>Frank &amp; Karen Zenobia</figcaption></figure>
+<div class="ttl"><h2 data-rise="">Pointing people to Jesus, the Way, the Truth and the Life.</h2><div class="bar"></div></div>
+<figure class="pastors-photo" data-up="" data-zoom=""><img alt="Frank and Karen Zenobia" src="assets/img/pastors.jpg"/><figcaption><span class="cap-h">Our Pastors</span>Frank &amp; Karen Zenobia</figcaption></figure>
 <p data-up="">The Zenobias were elected Senior Pastors in spring 2004, when the church was known as Muskegon Apostolic Tabernacle. Before coming to Muskegon they spent more than ten years in youth and pastoral ministry in Wisconsin. They value the wisdom of older generations and have a heart to reach their city and beyond with the message of Jesus.</p>
 </div>
 <div data-zoom="" style="display:flex;flex-direction:column;gap:20px">
@@ -97,18 +97,18 @@
 <details data-up=""><summary>God</summary><p>We believe in one eternal God, holy and indivisible. He revealed Himself as Father in creation, as the Son in redemption, and as the Holy Spirit dwelling in His people (Deuteronomy 6:4; Ephesians 4:6).</p></details>
 <details data-up=""><summary>Jesus</summary><p>We believe Jesus Christ is the one true God manifest in the flesh, born of the virgin Mary, fully God and fully man. In Him dwells all the fullness of the Godhead bodily, and His name is the only name by which we can be saved (Colossians 2:9; 1 Timothy 3:16; Acts 4:12).</p></details>
 <details data-up=""><summary>Salvation</summary><p>We believe salvation is by grace through faith, made possible by the atoning blood of Jesus through His death, burial and resurrection. The Bible’s plan of full salvation is repentance, water baptism in Jesus’ name, and the baptism of the Holy Spirit (Ephesians 2:8; Acts 2:38).</p></details>
-<details data-up=""><summary>Baptism and the Holy Spirit</summary><p>We believe in water baptism by immersion in the name of the Lord Jesus Christ for the remission of sins, as the apostles practiced, which fulfills Matthew 28:19. We believe every believer can receive the gift of the Holy Spirit, with the initial sign of speaking in other tongues as the Spirit gives utterance (Acts 2:4, 2:38–39).</p></details>
+<details data-up=""><summary>Baptism and the Holy Spirit</summary><p>We believe in water baptism by immersion in the name of the Lord Jesus Christ for the remission of sins, as the apostles practiced, which fulfills Matthew 28:19. We believe every believer can receive the gift of the Holy Spirit, with the initial sign of speaking in other tongues as the Spirit gives utterance (Acts 2:4, 2:38-39).</p></details>
 <details data-up=""><summary>The Church</summary><p>We believe the church is made up of people from every tribe, language, people and nation who have been born again and redeemed by the blood of Jesus. We are called to live holy lives that reflect God’s love for all people (Revelation 5:9; Hebrews 12:14).</p></details>
 </div>
-<img alt="Pastor Zenobia speaking from the stage on a Sunday" loading="lazy" src="assets/img/sunday-3.jpg" style="border-radius:20px;aspect-ratio:16/10;object-fit:cover;width:100%"/>
+<img alt="Pastor Zenobia speaking from the stage on a Sunday" loading="lazy" src="assets/img/sunday-3.jpg" style="border-radius:4px;aspect-ratio:16/10;object-fit:cover;width:100%"/>
 </div></div></section>
 </main>
 <footer class="footer"><div class="wrap cols">
-<div><img alt="The Way Church" src="assets/img/logo-white.png" style="width:280px;height:auto" width="280"/><p style="margin-top:14px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mist)">The Way. The Truth. The Life.</p></div>
-<div><h4>VISIT</h4><p>Sundays at 11:15 AM<br/>1875 Hudson Street<br/>Muskegon, MI</p></div>
-<div><h4>EXPLORE</h4><ul><li><a href="visit.html">Plan a Visit</a></li><li><a href="about.html">About</a></li><li><a href="ministries.html">Ministries</a></li><li><a href="events.html">Events</a></li><li><a href="watch.html">Watch</a></li><li><a href="give.html">Give</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-<div><h4>CONNECT</h4><p><a href="tel:+12317590173">(231) 759-0173</a><br/><a href="contact.html">Send us a message</a></p>
+<div><img alt="The Way Church" src="assets/img/logo-white.png" style="width:280px;height:auto" width="280"/><p style="margin-top:14px;font-size:15px;color:var(--mist)">The Way. The Truth. The Life.</p></div>
+<div><p class="foot-h">Visit</p><p>Sundays at 11:15 AM<br/>1875 Hudson Street<br/>Muskegon, MI</p></div>
+<div><p class="foot-h">Explore</p><ul><li><a href="visit.html">Plan a Visit</a></li><li><a href="about.html">About</a></li><li><a href="ministries.html">Ministries</a></li><li><a href="events.html">Events</a></li><li><a href="watch.html">Watch</a></li><li><a href="give.html">Give</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><p class="foot-h">Connect</p><p><a href="tel:+12317590173">(231) 759-0173</a><br/><a href="contact.html">Send us a message</a></p>
 <div class="social"><a aria-label="Instagram" href="https://www.instagram.com/thewaymi.church"><svg viewbox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2.2c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C4 3.7 5.3 2.4 8 2.3c1-.1 1.3-.1 4-.1z"></path></svg></a><a aria-label="Facebook" href="https://www.facebook.com/thewaymi"><svg viewbox="0 0 24 24"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2h-2.6C11.3 2 10 3.6 10 6.1V8H8v3h2v11h4V11h2.7l.3-3z"></path></svg></a></div></div>
 </div><div class="base"><div class="wrap"><span>© 2026 The Way Church</span><span>thewaymi.church</span></div></div></footer>
-<script src="assets/site.js?v=8c595ff0"></script>
+<script src="assets/site.js?v=77f28888"></script>
 </body></html>
