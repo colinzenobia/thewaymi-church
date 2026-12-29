@@ -1,66 +1,137 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>30 Days of Prayer &amp; Fasting | The Way Church</title><meta name="color-scheme" content="light"><meta name="description" content="Join The Way Church for 30 days of prayer and fasting, January 2 to 31. Sign up for prayer and fasting days.">
-<link rel="icon" href="assets/img/favicon.png"><link rel="preload" href="assets/fonts/mont.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=9515f19e">
-<meta property="og:title" content="30 Days of Prayer &amp; Fasting | The Way Church"><meta property="og:description" content="Join The Way Church for 30 days of prayer and fasting, January 2 to 31. Sign up for prayer and fasting days."><meta property="og:image" content="assets/img/building.jpg">
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>30 Days of Prayer &amp; Fasting | The Way Church</title><meta content="light" name="color-scheme"/><meta content="Join The Way Church for 30 days of prayer and fasting, January 2 to 31. Sign up for prayer and fasting days." name="description"/>
+<link href="assets/img/favicon.png" rel="icon"/><link as="font" crossorigin="" href="assets/fonts/mont.woff2" rel="preload" type="font/woff2"/>
+<link href="assets/site.css?v=47e5317d" rel="stylesheet"/>
+<meta content="30 Days of Prayer &amp; Fasting | The Way Church" property="og:title"/><meta content="Join The Way Church for 30 days of prayer and fasting, January 2 to 31. Sign up for prayer and fasting days." property="og:description"/><meta content="assets/img/building.jpg" property="og:image"/>
+<style>
+@keyframes mRise{0%{transform:translateY(125%)}}
+@keyframes mUp{0%{opacity:0;transform:translateY(34px)}}
+@keyframes mZoom{0%{transform:scale(1.12)}}
+@keyframes mRoll{0%{opacity:1;transform:translateX(-110vw) rotate(-420deg);animation-timing-function:cubic-bezier(.2,.75,.3,1)}76%{transform:translateX(16px) rotate(7deg);animation-timing-function:ease-in-out}100%{transform:none}}
+.wd{display:inline-block;clip-path:inset(-.16em -.2em -.28em)}
+.wd>span{display:inline-block}
+[data-zoom],.roll-wrap{overflow:hidden}
+.mo [data-rise]:not(.go){visibility:hidden}
+.mo [data-rise].go .wd>span{animation:mRise 1.1s cubic-bezier(.16,1,.3,1) both}
+.mo [data-up]:not(.go),.mo [data-roll]:not(.go)>*{opacity:0}
+.mo [data-up].go{animation:mUp 1s cubic-bezier(.16,1,.3,1) both}
+.mo [data-zoom].go img,.mo [data-zoom].go video{animation:mZoom 2.2s cubic-bezier(.16,1,.3,1) both}
+.mo [data-roll].go>*{animation:mRoll 1.9s both}
+</style>
+<script>
+(function(){
+  var d=document,h=d.documentElement;
+  if(!window.IntersectionObserver)return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  h.classList.add("mo");
+  var ok=false;
+  setTimeout(function(){if(!ok)h.classList.remove("mo")},4000); // failsafe: never leave content hidden
+  function split(el){
+    var n=0;
+    (function walk(p){
+      Array.from(p.childNodes).forEach(function(c){
+        if(c.nodeType===1){walk(c);return}
+        if(c.nodeType!==3)return;
+        var f=d.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(function(t){
+          if(!t)return;
+          if(!t.trim()){f.appendChild(d.createTextNode(" "));return}
+          var o=d.createElement("span"),i=d.createElement("span");
+          o.className="wd";i.textContent=t;
+          i.style.animationDelay=(0.05+n*0.06).toFixed(2)+"s";n++;
+          o.appendChild(i);f.appendChild(o);
+        });
+        p.replaceChild(f,c);
+      });
+    })(el);
+  }
+  function watch(threshold){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add("go");io.unobserve(e.target)}
+    })},{threshold:threshold,rootMargin:"0px 0px -9% 0px"});
+    return io;
+  }
+  function run(){
+    if(ok)return;ok=true;
+    try{
+      var io=watch(0.1),late=watch(0.45),q=function(s,f){d.querySelectorAll(s).forEach(f)};
+      q("[data-rise]",function(e){split(e);io.observe(e)});
+      q("[data-up]",function(e){
+        var sib=Array.from(e.parentNode.children).filter(function(x){return x.hasAttribute("data-up")}),n=sib.indexOf(e);
+        e.style.animationDelay=((n>3?0:n)*0.1).toFixed(2)+"s";io.observe(e);
+      });
+      q("[data-zoom]",function(e){io.observe(e)});
+      q("[data-roll]",function(e){
+        var k=Array.from(e.children);
+        k.forEach(function(c,i){c.style.animationDelay=((k.length-1-i)*0.16).toFixed(2)+"s"});late.observe(e);
+      });
+      // at the very bottom of the page, show anything still waiting
+      addEventListener("scroll",function(){
+        if(innerHeight+scrollY>=h.scrollHeight-4)q("[data-rise],[data-up],[data-zoom],[data-roll]",function(e){e.classList.add("go")});
+      },{passive:true});
+    }catch(x){h.classList.remove("mo")}
+  }
+  if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",run);else run();
+})();
+</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="wrap">
-<a class="logo" href="index.html" aria-label="The Way Church home"><img src="assets/img/logo-wide.png" alt="The Way Church" width="230" height="37"></a>
-<button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
-<nav class="nav" aria-label="Main"><a href="visit.html">Plan a Visit</a><a href="about.html">About</a><a href="ministries.html">Ministries</a><a href="events.html">Events</a><a href="watch.html">Watch</a><a class="btn btn-teal btn-sm" href="give.html">Give</a></nav>
+<a aria-label="The Way Church home" class="logo" href="index.html"><img alt="The Way Church" height="37" src="assets/img/logo-wide.png" width="230"/></a>
+<button aria-expanded="false" aria-label="Menu" class="menu-btn"><span></span><span></span><span></span></button>
+<nav aria-label="Main" class="nav"><a href="visit.html">Plan a Visit</a><a href="about.html">About</a><a href="ministries.html">Ministries</a><a href="events.html">Events</a><a href="watch.html">Watch</a><a class="btn btn-teal btn-sm" href="give.html">Give</a></nav>
 </div></header>
 <main id="main">
 <div class="pf-page">
-<section class="page-head pf-head pf-head-photo"><div class="wrap"><div><div class="ttl"><p class="eyebrow">January 2–31 · 30 Days</p><h1 style="font-size:clamp(36px,5vw,60px);">Prayer &amp; Fasting</h1></div><p class="pf-theme" style="margin-top:10px">This year’s theme: <b>4 Big Questions</b></p></div><p>For 30 days we’re setting aside time as a church family to seek God together. Everyone can take part, wherever you are.</p></div></section>
+<section class="page-head pf-head pf-head-photo"><div class="wrap"><div><div class="ttl"><p class="eyebrow" data-up="">January 2–31 · 30 Days</p><h1 data-rise="" style="font-size:clamp(36px,5vw,60px);">Prayer &amp; Fasting</h1></div><p class="pf-theme" data-up="" style="margin-top:10px">This year’s theme: <b>4 Big Questions</b></p></div><p data-up="">For 30 days we’re setting aside time as a church family to seek God together. Everyone can take part, wherever you are.</p></div></section>
 <section class="section"><div class="wrap grid3">
- <div class="card step"><div class="icon pf-num">1</div><h3>Pick prayer days</h3><p>Choose one day, or several, to spend extra time praying for our church, our city and the 4 Big Questions.</p></div>
- <div class="card step"><div class="icon pf-num">2</div><h3>Pick fasting days</h3><p>Choose days to fast. That might be a full day, one meal, or something like social media. Do what’s right for your health.</p></div>
- <div class="card step"><div class="icon pf-num">3</div><h3>Gather with us</h3><p>Sundays at 11:15 AM we open up the 4 Big Questions. Wednesdays at 7 PM we meet for directed prayer.</p></div>
+<div class="card step" data-up=""><div class="icon pf-num">1</div><h3>Pick prayer days</h3><p>Choose one day, or several, to spend extra time praying for our church, our city and the 4 Big Questions.</p></div>
+<div class="card step" data-up=""><div class="icon pf-num">2</div><h3>Pick fasting days</h3><p>Choose days to fast. That might be a full day, one meal, or something like social media. Do what’s right for your health.</p></div>
+<div class="card step" data-up=""><div class="icon pf-num">3</div><h3>Gather with us</h3><p>Sundays at 11:15 AM we open up the 4 Big Questions. Wednesdays at 7 PM we meet for directed prayer.</p></div>
 </div></section>
-<section class="section pf-q"><div class="wrap"><div class="ttl"><p class="eyebrow">This year’s theme</p><h2>4 Big Questions</h2><div class="bar"></div></div><ol class="pf-qlist"><li><span>1</span>Who am I?</li><li><span>2</span>What is my purpose?</li><li><span>3</span>How do I become a spiritual person?</li><li><span>4</span>How do I make a contribution?</li></ol><p style="margin-top:22px;max-width:640px">On Sundays in January we open up each question, and on Wednesday nights we pray into them together.</p></div></section>
+<section class="section pf-q"><div class="wrap"><div class="ttl"><p class="eyebrow" data-up="">This year’s theme</p><h2 data-rise="">4 Big Questions</h2><div class="bar"></div></div><ol class="pf-qlist" data-up=""><li><span>1</span>Who am I?</li><li><span>2</span>What is my purpose?</li><li><span>3</span>How do I become a spiritual person?</li><li><span>4</span>How do I make a contribution?</li></ol><p data-up="" style="margin-top:22px;max-width:640px">On Sundays in January we open up each question, and on Wednesday nights we pray into them together.</p></div></section>
 <section class="on-dark pf-weeks"><div class="wrap">
- <div class="ttl"><p class="eyebrow">The two pillars</p><h2>Sundays &amp; Wednesdays in January</h2><div class="bar"></div></div>
- <div class="pf-sched">
-  <div><h3>Sundays · 11:15 AM</h3><p>Worship and a message on that week’s question.</p><ul><li>Jan 3</li><li>Jan 10</li><li>Jan 17</li><li>Jan 24</li><li>Jan 31</li></ul></div>
-  <div><h3>Wednesdays · 7:00 PM</h3><p>A guided night of prayer on that week’s question.</p><ul><li>Jan 6</li><li>Jan 13</li><li>Jan 20</li><li>Jan 27</li></ul></div>
- </div>
+<div class="ttl"><p class="eyebrow" data-up="">The two pillars</p><h2 data-rise="">Sundays &amp; Wednesdays in January</h2><div class="bar"></div></div>
+<div class="pf-sched">
+<div><h3>Sundays · 11:15 AM</h3><p data-up="">Worship and a message on that week’s question.</p><ul data-up=""><li>Jan 3</li><li>Jan 10</li><li>Jan 17</li><li>Jan 24</li><li>Jan 31</li></ul></div>
+<div><h3>Wednesdays · 7:00 PM</h3><p data-up="">A guided night of prayer on that week’s question.</p><ul data-up=""><li>Jan 6</li><li>Jan 13</li><li>Jan 20</li><li>Jan 27</li></ul></div>
+</div>
 </div></section>
 <section class="section" id="signup"><div class="wrap two pf-sign">
- <div>
-  <div class="ttl"><p class="eyebrow">Sign up</p><h2>Choose your days</h2><div class="bar"></div></div>
-  <p style="margin-bottom:18px">Tap <b>Prayer</b> or <b>Fasting</b>, then tap as many days as you like. Same day every week? Use <b>Every</b>.</p>
-  <div class="pf-mode" role="group" aria-label="What are you choosing?"><button type="button" class="on" data-mode="pray">Prayer days</button><button type="button" data-mode="fast">Fasting days</button></div>
-  <div class="pf-every" role="group" aria-label="Pick the same day every week"><span>Every</span><button type="button" data-wd="0" aria-label="Every Sunday">Sun</button><button type="button" data-wd="1" aria-label="Every Monday">Mon</button><button type="button" data-wd="2" aria-label="Every Tuesday">Tue</button><button type="button" data-wd="3" aria-label="Every Wednesday">Wed</button><button type="button" data-wd="4" aria-label="Every Thursday">Thu</button><button type="button" data-wd="5" aria-label="Every Friday">Fri</button><button type="button" data-wd="6" aria-label="Every Saturday">Sat</button></div>
-  <div class="pf-cal card">
-   <div class="pf-cal-head"><b>January 2027</b><span><i class="k pray"></i>Prayer <i class="k fast"></i>Fasting</span></div>
-   <div class="pf-grid"><span class="pf-wd">S</span><span class="pf-wd">M</span><span class="pf-wd">T</span><span class="pf-wd">W</span><span class="pf-wd">T</span><span class="pf-wd">F</span><span class="pf-wd">S</span><span class="pf-blank"></span><span class="pf-blank"></span><span class="pf-blank"></span><span class="pf-blank"></span><span class="pf-blank"></span><span class="pf-day off" aria-hidden="true"><b>1</b></span><button type="button" class="pf-day" data-date="2027-01-02" aria-label="Saturday, January 2"><b>2</b></button><button type="button" class="pf-day sun" data-date="2027-01-03" aria-label="Sunday, January 3"><b>3</b> <em>11:15 AM</em></button><button type="button" class="pf-day" data-date="2027-01-04" aria-label="Monday, January 4"><b>4</b></button><button type="button" class="pf-day" data-date="2027-01-05" aria-label="Tuesday, January 5"><b>5</b></button><button type="button" class="pf-day wed" data-date="2027-01-06" aria-label="Wednesday, January 6"><b>6</b> <em>7 PM</em></button><button type="button" class="pf-day" data-date="2027-01-07" aria-label="Thursday, January 7"><b>7</b></button><button type="button" class="pf-day" data-date="2027-01-08" aria-label="Friday, January 8"><b>8</b></button><button type="button" class="pf-day" data-date="2027-01-09" aria-label="Saturday, January 9"><b>9</b></button><button type="button" class="pf-day sun" data-date="2027-01-10" aria-label="Sunday, January 10"><b>10</b> <em>11:15 AM</em></button><button type="button" class="pf-day" data-date="2027-01-11" aria-label="Monday, January 11"><b>11</b></button><button type="button" class="pf-day" data-date="2027-01-12" aria-label="Tuesday, January 12"><b>12</b></button><button type="button" class="pf-day wed" data-date="2027-01-13" aria-label="Wednesday, January 13"><b>13</b> <em>7 PM</em></button><button type="button" class="pf-day" data-date="2027-01-14" aria-label="Thursday, January 14"><b>14</b></button><button type="button" class="pf-day" data-date="2027-01-15" aria-label="Friday, January 15"><b>15</b></button><button type="button" class="pf-day" data-date="2027-01-16" aria-label="Saturday, January 16"><b>16</b></button><button type="button" class="pf-day sun" data-date="2027-01-17" aria-label="Sunday, January 17"><b>17</b> <em>11:15 AM</em></button><button type="button" class="pf-day" data-date="2027-01-18" aria-label="Monday, January 18"><b>18</b></button><button type="button" class="pf-day" data-date="2027-01-19" aria-label="Tuesday, January 19"><b>19</b></button><button type="button" class="pf-day wed" data-date="2027-01-20" aria-label="Wednesday, January 20"><b>20</b> <em>7 PM</em></button><button type="button" class="pf-day" data-date="2027-01-21" aria-label="Thursday, January 21"><b>21</b></button><button type="button" class="pf-day" data-date="2027-01-22" aria-label="Friday, January 22"><b>22</b></button><button type="button" class="pf-day" data-date="2027-01-23" aria-label="Saturday, January 23"><b>23</b></button><button type="button" class="pf-day sun" data-date="2027-01-24" aria-label="Sunday, January 24"><b>24</b> <em>11:15 AM</em></button><button type="button" class="pf-day" data-date="2027-01-25" aria-label="Monday, January 25"><b>25</b></button><button type="button" class="pf-day" data-date="2027-01-26" aria-label="Tuesday, January 26"><b>26</b></button><button type="button" class="pf-day wed" data-date="2027-01-27" aria-label="Wednesday, January 27"><b>27</b> <em>7 PM</em></button><button type="button" class="pf-day" data-date="2027-01-28" aria-label="Thursday, January 28"><b>28</b></button><button type="button" class="pf-day" data-date="2027-01-29" aria-label="Friday, January 29"><b>29</b></button><button type="button" class="pf-day" data-date="2027-01-30" aria-label="Saturday, January 30"><b>30</b></button><button type="button" class="pf-day sun" data-date="2027-01-31" aria-label="Sunday, January 31"><b>31</b> <em>11:15 AM</em></button></div>
-  </div>
- </div>
- <form class="card form" id="pf-form" action="https://formsubmit.co/pastorz@thewaymi.com" method="post">
-  <input type="hidden" name="_subject" value="Prayer & Fasting sign-up"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://thewaymi.church/thanks.html?f=prayer"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-  <h3>I’m in</h3>
-  <label for="pf-n">Name</label><input id="pf-n" name="name" autocomplete="name" required>
-  <label for="pf-c">Mobile phone</label><input id="pf-c" name="phone" type="tel" autocomplete="tel" required>
-  <label for="pf-e">Email (optional)</label><input id="pf-e" name="email" type="email" autocomplete="email">
-  <label>Prayer days</label><div class="pf-picked" id="pf-p" data-empty="Tap days on the calendar"></div>
-  <label>Fasting days</label><div class="pf-picked" id="pf-f" data-empty="Switch to Fasting days, then tap days"></div>
-  <label for="pf-t">Type of fast (optional)</label><select id="pf-t" name="fast_type"><option value="">Choose one</option><option>Full day</option><option>One or two meals</option><option>Social media or TV</option><option>Something else</option></select>
-  <p class="pf-err" id="pf-err" hidden>Pick at least one prayer or fasting day on the calendar.</p>
-  <label class="pf-check"><input type="checkbox" name="text_reminder" value="Yes" checked> Text me a reminder the day before</label>
-  <button class="btn btn-gold" type="submit">Sign me up</button>
- </form>
+<div>
+<div class="ttl"><p class="eyebrow" data-up="">Sign up</p><h2 data-rise="">Choose your days</h2><div class="bar"></div></div>
+<p data-up="" style="margin-bottom:18px">Tap <b>Prayer</b> or <b>Fasting</b>, then tap as many days as you like. Same day every week? Use <b>Every</b>.</p>
+<div aria-label="What are you choosing?" class="pf-mode" data-up="" role="group"><button class="on" data-mode="pray" type="button">Prayer days</button><button data-mode="fast" type="button">Fasting days</button></div>
+<div aria-label="Pick the same day every week" class="pf-every" data-up="" role="group"><span>Every</span><button aria-label="Every Sunday" data-wd="0" type="button">Sun</button><button aria-label="Every Monday" data-wd="1" type="button">Mon</button><button aria-label="Every Tuesday" data-wd="2" type="button">Tue</button><button aria-label="Every Wednesday" data-wd="3" type="button">Wed</button><button aria-label="Every Thursday" data-wd="4" type="button">Thu</button><button aria-label="Every Friday" data-wd="5" type="button">Fri</button><button aria-label="Every Saturday" data-wd="6" type="button">Sat</button></div>
+<div class="pf-cal card" data-up="">
+<div class="pf-cal-head"><b>January 2027</b><span><i class="k pray"></i>Prayer <i class="k fast"></i>Fasting</span></div>
+<div class="pf-grid"><span class="pf-wd">S</span><span class="pf-wd">M</span><span class="pf-wd">T</span><span class="pf-wd">W</span><span class="pf-wd">T</span><span class="pf-wd">F</span><span class="pf-wd">S</span><span class="pf-blank"></span><span class="pf-blank"></span><span class="pf-blank"></span><span class="pf-blank"></span><span class="pf-blank"></span><span aria-hidden="true" class="pf-day off"><b>1</b></span><button aria-label="Saturday, January 2" class="pf-day" data-date="2027-01-02" type="button"><b>2</b></button><button aria-label="Sunday, January 3" class="pf-day sun" data-date="2027-01-03" type="button"><b>3</b> <em>11:15 AM</em></button><button aria-label="Monday, January 4" class="pf-day" data-date="2027-01-04" type="button"><b>4</b></button><button aria-label="Tuesday, January 5" class="pf-day" data-date="2027-01-05" type="button"><b>5</b></button><button aria-label="Wednesday, January 6" class="pf-day wed" data-date="2027-01-06" type="button"><b>6</b> <em>7 PM</em></button><button aria-label="Thursday, January 7" class="pf-day" data-date="2027-01-07" type="button"><b>7</b></button><button aria-label="Friday, January 8" class="pf-day" data-date="2027-01-08" type="button"><b>8</b></button><button aria-label="Saturday, January 9" class="pf-day" data-date="2027-01-09" type="button"><b>9</b></button><button aria-label="Sunday, January 10" class="pf-day sun" data-date="2027-01-10" type="button"><b>10</b> <em>11:15 AM</em></button><button aria-label="Monday, January 11" class="pf-day" data-date="2027-01-11" type="button"><b>11</b></button><button aria-label="Tuesday, January 12" class="pf-day" data-date="2027-01-12" type="button"><b>12</b></button><button aria-label="Wednesday, January 13" class="pf-day wed" data-date="2027-01-13" type="button"><b>13</b> <em>7 PM</em></button><button aria-label="Thursday, January 14" class="pf-day" data-date="2027-01-14" type="button"><b>14</b></button><button aria-label="Friday, January 15" class="pf-day" data-date="2027-01-15" type="button"><b>15</b></button><button aria-label="Saturday, January 16" class="pf-day" data-date="2027-01-16" type="button"><b>16</b></button><button aria-label="Sunday, January 17" class="pf-day sun" data-date="2027-01-17" type="button"><b>17</b> <em>11:15 AM</em></button><button aria-label="Monday, January 18" class="pf-day" data-date="2027-01-18" type="button"><b>18</b></button><button aria-label="Tuesday, January 19" class="pf-day" data-date="2027-01-19" type="button"><b>19</b></button><button aria-label="Wednesday, January 20" class="pf-day wed" data-date="2027-01-20" type="button"><b>20</b> <em>7 PM</em></button><button aria-label="Thursday, January 21" class="pf-day" data-date="2027-01-21" type="button"><b>21</b></button><button aria-label="Friday, January 22" class="pf-day" data-date="2027-01-22" type="button"><b>22</b></button><button aria-label="Saturday, January 23" class="pf-day" data-date="2027-01-23" type="button"><b>23</b></button><button aria-label="Sunday, January 24" class="pf-day sun" data-date="2027-01-24" type="button"><b>24</b> <em>11:15 AM</em></button><button aria-label="Monday, January 25" class="pf-day" data-date="2027-01-25" type="button"><b>25</b></button><button aria-label="Tuesday, January 26" class="pf-day" data-date="2027-01-26" type="button"><b>26</b></button><button aria-label="Wednesday, January 27" class="pf-day wed" data-date="2027-01-27" type="button"><b>27</b> <em>7 PM</em></button><button aria-label="Thursday, January 28" class="pf-day" data-date="2027-01-28" type="button"><b>28</b></button><button aria-label="Friday, January 29" class="pf-day" data-date="2027-01-29" type="button"><b>29</b></button><button aria-label="Saturday, January 30" class="pf-day" data-date="2027-01-30" type="button"><b>30</b></button><button aria-label="Sunday, January 31" class="pf-day sun" data-date="2027-01-31" type="button"><b>31</b> <em>11:15 AM</em></button></div>
+</div>
+</div>
+<form action="https://formsubmit.co/pastorz@thewaymi.com" class="card form" data-up="" id="pf-form" method="post">
+<input name="_subject" type="hidden" value="Prayer &amp; Fasting sign-up"/><input name="_template" type="hidden" value="table"/><input name="_captcha" type="hidden" value="false"/><input name="_next" type="hidden" value="https://thewaymi.church/thanks.html?f=prayer"/><input autocomplete="off" name="_honey" style="display:none" tabindex="-1" type="text"/>
+<h3>I’m in</h3>
+<label for="pf-n">Name</label><input autocomplete="name" id="pf-n" name="name" required=""/>
+<label for="pf-c">Mobile phone</label><input autocomplete="tel" id="pf-c" name="phone" required="" type="tel"/>
+<label for="pf-e">Email (optional)</label><input autocomplete="email" id="pf-e" name="email" type="email"/>
+<label>Prayer days</label><div class="pf-picked" data-empty="Tap days on the calendar" id="pf-p"></div>
+<label>Fasting days</label><div class="pf-picked" data-empty="Switch to Fasting days, then tap days" id="pf-f"></div>
+<label for="pf-t">Type of fast (optional)</label><select id="pf-t" name="fast_type"><option value="">Choose one</option><option>Full day</option><option>One or two meals</option><option>Social media or TV</option><option>Something else</option></select>
+<p class="pf-err" hidden="" id="pf-err">Pick at least one prayer or fasting day on the calendar.</p>
+<label class="pf-check"><input checked="" name="text_reminder" type="checkbox" value="Yes"/> Text me a reminder the day before</label>
+<button class="btn btn-gold" type="submit">Sign me up</button>
+</form>
 </div></section>
 </div>
-
 </main>
 <footer class="footer"><div class="wrap cols">
-<div><img src="assets/img/logo-white.png" alt="The Way Church" width="280" style="width:280px;height:auto"><p style="margin-top:14px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mist)">The Way. The Truth. The Life.</p></div>
-<div><h4>VISIT</h4><p>Sundays at 11:15 AM<br>1875 Hudson Street<br>Muskegon, MI</p></div>
+<div><img alt="The Way Church" src="assets/img/logo-white.png" style="width:280px;height:auto" width="280"/><p style="margin-top:14px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mist)">The Way. The Truth. The Life.</p></div>
+<div><h4>VISIT</h4><p>Sundays at 11:15 AM<br/>1875 Hudson Street<br/>Muskegon, MI</p></div>
 <div><h4>EXPLORE</h4><ul><li><a href="visit.html">Plan a Visit</a></li><li><a href="about.html">About</a></li><li><a href="ministries.html">Ministries</a></li><li><a href="events.html">Events</a></li><li><a href="watch.html">Watch</a></li><li><a href="give.html">Give</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-<div><h4>CONNECT</h4><p><a href="tel:+12317590173">(231) 759-0173</a><br><a href="contact.html">Send us a message</a></p>
-<div class="social"><a href="https://www.instagram.com/thewaymi.church" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2.2c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C4 3.7 5.3 2.4 8 2.3c1-.1 1.3-.1 4-.1z"/></svg></a><a href="https://www.facebook.com/thewaymi" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2h-2.6C11.3 2 10 3.6 10 6.1V8H8v3h2v11h4V11h2.7l.3-3z"/></svg></a></div></div>
+<div><h4>CONNECT</h4><p><a href="tel:+12317590173">(231) 759-0173</a><br/><a href="contact.html">Send us a message</a></p>
+<div class="social"><a aria-label="Instagram" href="https://www.instagram.com/thewaymi.church"><svg viewbox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2.2c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C4 3.7 5.3 2.4 8 2.3c1-.1 1.3-.1 4-.1z"></path></svg></a><a aria-label="Facebook" href="https://www.facebook.com/thewaymi"><svg viewbox="0 0 24 24"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2h-2.6C11.3 2 10 3.6 10 6.1V8H8v3h2v11h4V11h2.7l.3-3z"></path></svg></a></div></div>
 </div><div class="base"><div class="wrap"><span>© 2026 The Way Church</span><span>thewaymi.church</span></div></div></footer>
-<script src="assets/site.js?v=9515f19e"></script>
+<script src="assets/site.js?v=47e5317d"></script>
 </body></html>

@@ -1,46 +1,117 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plan Your Visit | The Way Church</title><meta name="color-scheme" content="light"><meta name="description" content="Everything you need for your first Sunday at The Way Church in Muskegon: service time, address, parking and kids.">
-<link rel="icon" href="assets/img/favicon.png"><link rel="preload" href="assets/fonts/mont.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=9515f19e">
-<meta property="og:title" content="Plan Your Visit | The Way Church"><meta property="og:description" content="Everything you need for your first Sunday at The Way Church in Muskegon: service time, address, parking and kids."><meta property="og:image" content="assets/img/building.jpg">
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Plan Your Visit | The Way Church</title><meta content="light" name="color-scheme"/><meta content="Everything you need for your first Sunday at The Way Church in Muskegon: service time, address, parking and kids." name="description"/>
+<link href="assets/img/favicon.png" rel="icon"/><link as="font" crossorigin="" href="assets/fonts/mont.woff2" rel="preload" type="font/woff2"/>
+<link href="assets/site.css?v=47e5317d" rel="stylesheet"/>
+<meta content="Plan Your Visit | The Way Church" property="og:title"/><meta content="Everything you need for your first Sunday at The Way Church in Muskegon: service time, address, parking and kids." property="og:description"/><meta content="assets/img/building.jpg" property="og:image"/>
+<style>
+@keyframes mRise{0%{transform:translateY(125%)}}
+@keyframes mUp{0%{opacity:0;transform:translateY(34px)}}
+@keyframes mZoom{0%{transform:scale(1.12)}}
+@keyframes mRoll{0%{opacity:1;transform:translateX(-110vw) rotate(-420deg);animation-timing-function:cubic-bezier(.2,.75,.3,1)}76%{transform:translateX(16px) rotate(7deg);animation-timing-function:ease-in-out}100%{transform:none}}
+.wd{display:inline-block;clip-path:inset(-.16em -.2em -.28em)}
+.wd>span{display:inline-block}
+[data-zoom],.roll-wrap{overflow:hidden}
+.mo [data-rise]:not(.go){visibility:hidden}
+.mo [data-rise].go .wd>span{animation:mRise 1.1s cubic-bezier(.16,1,.3,1) both}
+.mo [data-up]:not(.go),.mo [data-roll]:not(.go)>*{opacity:0}
+.mo [data-up].go{animation:mUp 1s cubic-bezier(.16,1,.3,1) both}
+.mo [data-zoom].go img,.mo [data-zoom].go video{animation:mZoom 2.2s cubic-bezier(.16,1,.3,1) both}
+.mo [data-roll].go>*{animation:mRoll 1.9s both}
+</style>
+<script>
+(function(){
+  var d=document,h=d.documentElement;
+  if(!window.IntersectionObserver)return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  h.classList.add("mo");
+  var ok=false;
+  setTimeout(function(){if(!ok)h.classList.remove("mo")},4000); // failsafe: never leave content hidden
+  function split(el){
+    var n=0;
+    (function walk(p){
+      Array.from(p.childNodes).forEach(function(c){
+        if(c.nodeType===1){walk(c);return}
+        if(c.nodeType!==3)return;
+        var f=d.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(function(t){
+          if(!t)return;
+          if(!t.trim()){f.appendChild(d.createTextNode(" "));return}
+          var o=d.createElement("span"),i=d.createElement("span");
+          o.className="wd";i.textContent=t;
+          i.style.animationDelay=(0.05+n*0.06).toFixed(2)+"s";n++;
+          o.appendChild(i);f.appendChild(o);
+        });
+        p.replaceChild(f,c);
+      });
+    })(el);
+  }
+  function watch(threshold){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add("go");io.unobserve(e.target)}
+    })},{threshold:threshold,rootMargin:"0px 0px -9% 0px"});
+    return io;
+  }
+  function run(){
+    if(ok)return;ok=true;
+    try{
+      var io=watch(0.1),late=watch(0.45),q=function(s,f){d.querySelectorAll(s).forEach(f)};
+      q("[data-rise]",function(e){split(e);io.observe(e)});
+      q("[data-up]",function(e){
+        var sib=Array.from(e.parentNode.children).filter(function(x){return x.hasAttribute("data-up")}),n=sib.indexOf(e);
+        e.style.animationDelay=((n>3?0:n)*0.1).toFixed(2)+"s";io.observe(e);
+      });
+      q("[data-zoom]",function(e){io.observe(e)});
+      q("[data-roll]",function(e){
+        var k=Array.from(e.children);
+        k.forEach(function(c,i){c.style.animationDelay=((k.length-1-i)*0.16).toFixed(2)+"s"});late.observe(e);
+      });
+      // at the very bottom of the page, show anything still waiting
+      addEventListener("scroll",function(){
+        if(innerHeight+scrollY>=h.scrollHeight-4)q("[data-rise],[data-up],[data-zoom],[data-roll]",function(e){e.classList.add("go")});
+      },{passive:true});
+    }catch(x){h.classList.remove("mo")}
+  }
+  if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",run);else run();
+})();
+</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="wrap">
-<a class="logo" href="index.html" aria-label="The Way Church home"><img src="assets/img/logo-wide.png" alt="The Way Church" width="230" height="37"></a>
-<button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
-<nav class="nav" aria-label="Main"><a href="visit.html" aria-current="page">Plan a Visit</a><a href="about.html">About</a><a href="ministries.html">Ministries</a><a href="events.html">Events</a><a href="watch.html">Watch</a><a class="btn btn-teal btn-sm" href="give.html">Give</a></nav>
+<a aria-label="The Way Church home" class="logo" href="index.html"><img alt="The Way Church" height="37" src="assets/img/logo-wide.png" width="230"/></a>
+<button aria-expanded="false" aria-label="Menu" class="menu-btn"><span></span><span></span><span></span></button>
+<nav aria-label="Main" class="nav"><a aria-current="page" href="visit.html">Plan a Visit</a><a href="about.html">About</a><a href="ministries.html">Ministries</a><a href="events.html">Events</a><a href="watch.html">Watch</a><a class="btn btn-teal btn-sm" href="give.html">Give</a></nav>
 </div></header>
 <main id="main">
-<section class="page-head"><div class="wrap"><div><div class="ttl"><p class="eyebrow">Plan your visit</p><h1 style="font-size:clamp(36px,5vw,60px);">We’ll save you a seat.</h1></div></div><p>Everything you need for your first Sunday at The Way, in one place.</p></div></section>
-<figure class="photo-band"><img src="assets/img/sunday-1.jpg" alt="Pastor Zenobia preaching on a Sunday morning while the congregation listens from the pews" loading="lazy"><figcaption>Sundays at 11:15 AM</figcaption></figure>
+<section class="page-head"><div class="wrap"><div><div class="ttl"><p class="eyebrow" data-up="">Plan your visit</p><h1 data-rise="" style="font-size:clamp(36px,5vw,60px);">We’ll save you a seat.</h1></div></div><p data-up="">Everything you need for your first Sunday at The Way, in one place.</p></div></section>
+<figure class="photo-band" data-up="" data-zoom=""><img alt="Pastor Zenobia preaching on a Sunday morning while the congregation listens from the pews" loading="lazy" src="assets/img/sunday-1.jpg"/><figcaption>Sundays at 11:15 AM</figcaption></figure>
 <section class="section"><div class="wrap two">
 <div class="faq">
- <div class="card"><h3>When and where</h3><p>Sundays at 11:15 AM.<br>1875 Hudson Street, Muskegon, MI.</p></div>
- <div class="card"><h3>How long is service?</h3><p>About 90 minutes of worship, prayer and a message.</p></div>
- <div class="card"><h3>What about my kids?</h3><p>Kids start in worship with you, then WayKids (ages 1–12) begins down the hall with our committed kids team.</p></div>
- <div class="card"><h3>What should I wear?</h3><p>Come as you are. You’ll see everything from T-shirts and jeans to suits.</p></div>
- <div class="card"><h3>Where do I park?</h3><p>Park in our main lot on the east side of Hudson Street, right across from the church.</p></div>
+<div class="card" data-up=""><h3>When and where</h3><p>Sundays at 11:15 AM.<br/>1875 Hudson Street, Muskegon, MI.</p></div>
+<div class="card" data-up=""><h3>How long is service?</h3><p>About 90 minutes of worship, prayer and a message.</p></div>
+<div class="card" data-up=""><h3>What about my kids?</h3><p>Kids start in worship with you, then WayKids (ages 1–12) begins down the hall with our committed kids team.</p></div>
+<div class="card" data-up=""><h3>What should I wear?</h3><p>Come as you are. You’ll see everything from T-shirts and jeans to suits.</p></div>
+<div class="card" data-up=""><h3>Where do I park?</h3><p>Park in our main lot on the east side of Hudson Street, right across from the church.</p></div>
 </div>
 <div style="display:flex;flex-direction:column;gap:20px">
- <iframe class="map" title="Map to The Way Church" loading="lazy" src="https://maps.google.com/maps?q=1875%20Hudson%20St%2C%20Muskegon%2C%20MI&z=15&output=embed"></iframe>
- <form class="card form" id="coming" action="https://formsubmit.co/pastorz@thewaymi.com" method="post">
-  <input type="hidden" name="_subject" value="New visitor: planning to visit The Way"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://thewaymi.church/thanks.html?f=visit"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-  <h3>Let us know you’re coming</h3>
-  <label for="n">Name</label><input id="n" name="name" required>
-  <label for="c">Email or phone</label><input id="c" name="contact" required>
-  <label for="k">Number of kids (optional)</label><input id="k" name="kids" inputmode="numeric">
-  <button class="btn btn-gold" type="submit">I’m planning to visit</button>
- </form>
+<iframe class="map" data-up="" loading="lazy" src="https://maps.google.com/maps?q=1875%20Hudson%20St%2C%20Muskegon%2C%20MI&amp;z=15&amp;output=embed" title="Map to The Way Church"></iframe>
+<form action="https://formsubmit.co/pastorz@thewaymi.com" class="card form" data-up="" id="coming" method="post">
+<input name="_subject" type="hidden" value="New visitor: planning to visit The Way"/><input name="_template" type="hidden" value="table"/><input name="_captcha" type="hidden" value="false"/><input name="_next" type="hidden" value="https://thewaymi.church/thanks.html?f=visit"/><input autocomplete="off" name="_honey" style="display:none" tabindex="-1" type="text"/>
+<h3>Let us know you’re coming</h3>
+<label for="n">Name</label><input id="n" name="name" required=""/>
+<label for="c">Email or phone</label><input id="c" name="contact" required=""/>
+<label for="k">Number of kids (optional)</label><input id="k" inputmode="numeric" name="kids"/>
+<button class="btn btn-gold" type="submit">I’m planning to visit</button>
+</form>
 </div></div></section>
-
 </main>
 <footer class="footer"><div class="wrap cols">
-<div><img src="assets/img/logo-white.png" alt="The Way Church" width="280" style="width:280px;height:auto"><p style="margin-top:14px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mist)">The Way. The Truth. The Life.</p></div>
-<div><h4>VISIT</h4><p>Sundays at 11:15 AM<br>1875 Hudson Street<br>Muskegon, MI</p></div>
+<div><img alt="The Way Church" src="assets/img/logo-white.png" style="width:280px;height:auto" width="280"/><p style="margin-top:14px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mist)">The Way. The Truth. The Life.</p></div>
+<div><h4>VISIT</h4><p>Sundays at 11:15 AM<br/>1875 Hudson Street<br/>Muskegon, MI</p></div>
 <div><h4>EXPLORE</h4><ul><li><a href="visit.html">Plan a Visit</a></li><li><a href="about.html">About</a></li><li><a href="ministries.html">Ministries</a></li><li><a href="events.html">Events</a></li><li><a href="watch.html">Watch</a></li><li><a href="give.html">Give</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-<div><h4>CONNECT</h4><p><a href="tel:+12317590173">(231) 759-0173</a><br><a href="contact.html">Send us a message</a></p>
-<div class="social"><a href="https://www.instagram.com/thewaymi.church" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2.2c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C4 3.7 5.3 2.4 8 2.3c1-.1 1.3-.1 4-.1z"/></svg></a><a href="https://www.facebook.com/thewaymi" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2h-2.6C11.3 2 10 3.6 10 6.1V8H8v3h2v11h4V11h2.7l.3-3z"/></svg></a></div></div>
+<div><h4>CONNECT</h4><p><a href="tel:+12317590173">(231) 759-0173</a><br/><a href="contact.html">Send us a message</a></p>
+<div class="social"><a aria-label="Instagram" href="https://www.instagram.com/thewaymi.church"><svg viewbox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2.2c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C4 3.7 5.3 2.4 8 2.3c1-.1 1.3-.1 4-.1z"></path></svg></a><a aria-label="Facebook" href="https://www.facebook.com/thewaymi"><svg viewbox="0 0 24 24"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2h-2.6C11.3 2 10 3.6 10 6.1V8H8v3h2v11h4V11h2.7l.3-3z"></path></svg></a></div></div>
 </div><div class="base"><div class="wrap"><span>© 2026 The Way Church</span><span>thewaymi.church</span></div></div></footer>
-<script src="assets/site.js?v=9515f19e"></script>
+<script src="assets/site.js?v=47e5317d"></script>
 </body></html>

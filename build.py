@@ -19,7 +19,38 @@ FOOTER=f'''<footer class="footer"><div class="wrap cols">
 <div class="social"><a href="https://www.instagram.com/thewaymi.church" aria-label="Instagram">{IG}</a><a href="https://www.facebook.com/thewaymi" aria-label="Facebook">{FB}</a></div></div>
 </div><div class="base"><div class="wrap"><span>© 2026 The Way Church</span><span>thewaymi.church</span></div></div></footer>'''
 SEARCH='<meta name="claude:search" content="A working website preview for a church in Muskegon, Michigan, with pages for planning a visit, about the pastors, ministries, events, watching sermons and giving. Teal, gold and slate colors with Montserrat type, building and pastor photos, and a phone-friendly menu.">'
-V=hashlib.md5((root/'assets/site.css').read_bytes()+(root/'assets/site.js').read_bytes()).hexdigest()[:8]
+V=hashlib.md5((root/'assets/site.css').read_bytes()+(root/'assets/site.js').read_bytes()+(root/'assets/motion.html').read_bytes()).hexdigest()[:8]
+
+from bs4 import BeautifulSoup
+MOTION=(root/'assets/motion.html').read_text()
+UP_SEL=['.card','.next-ev','.feature','.facts','.actions','.hero-verse','.map','.video','.photo-band','.pastors-photo','.quote','details','.pf-mode','.pf-every','.mcal']
+def tag_motion(html):
+    soup=BeautifulSoup(html,'html.parser');main=soup.find('main')
+    def inside(el,attr):
+        return any(p.has_attr(attr) for p in el.parents if p is not None and p.name)
+    # photos: zoom the wrapper that clips them
+    for m in main.find_all(['img','video']):
+        w=m.parent
+        if w.name in ('a','picture'): w=w.parent
+        if w is not None and w.name!='main' and not w.has_attr('data-zoom'): w['data-zoom']=''
+    for sel in UP_SEL:
+        for el in main.select(sel):
+            if not inside(el,'data-up') and not el.select('[data-up]'): el['data-up']=''
+    for h in main.find_all(['h1','h2']):
+        if 'mcal-title' in (h.get('class') or []) or inside(h,'data-up'): continue
+        h['data-rise']=''
+    for el in main.find_all(['p','ul','ol','div']):
+        if el.name=='div':
+            # standalone button rows and eyebrow wrappers
+            kids=[c for c in el.children if getattr(c,'name',None)]
+            if not kids or not all(c.name=='a' and 'btn' in (c.get('class') or []) or (c.name=='p' and 'eyebrow' in (c.get('class') or [])) for c in kids): continue
+        if el.has_attr('data-up') or inside(el,'data-up') or el.find_parent('form') or el.select('[data-up],[data-rise]'): continue
+        if el.find_parent(class_='pf-cal') or el.find_parent('nav'): continue
+        if el.name in ('ul','ol') and el.find_parent('ul'): continue
+        if el.name=='p' and el.find_parent(['ul','ol']): continue
+        el['data-up']=''
+    out=str(soup)
+    return out.replace('</head>',MOTION+'</head>',1)
 for src in sorted((root/'src').glob('*.html')):
     body=src.read_text()
     m=re.match(r'<!--\s*title:(.*?)\|desc:(.*?)-->\n',body); title,desc=m.group(1).strip(),m.group(2).strip(); body=body[m.end():]
@@ -38,7 +69,7 @@ for src in sorted((root/'src').glob('*.html')):
 <script src="assets/site.js?v={V}"></script>
 </body></html>'''
     (root/'docs'/src.name).parent.mkdir(exist_ok=True)
-    (root/'docs'/src.name).write_text(html)
+    (root/'docs'/src.name).write_text(tag_motion(html))
 import shutil
-shutil.copytree(root/'assets',root/'docs'/'assets',dirs_exist_ok=True)
+shutil.copytree(root/'assets',root/'docs'/'assets',dirs_exist_ok=True,ignore=shutil.ignore_patterns('motion.html'))
 print('built',[p.name for p in (root/'src').glob('*.html')])
