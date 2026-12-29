@@ -349,3 +349,41 @@ button:disabled,.btn[aria-disabled=true]{opacity:.5;cursor:not-allowed}
 .visit-bar b{color:var(--white)}
 .mq::after{background:linear-gradient(180deg,var(--scrim-top) 0%,transparent 25%,var(--scrim-mid) 70%,var(--scrim-low) 100%)}
 @media (max-width:900px){.mq::after{background:linear-gradient(180deg,var(--scrim-top) 0%,var(--scrim-mid) 45%,var(--scrim-low) 100%)}}
+/* Home concept v2: vision, pastors, folded dates, contact close */
+.mq-foot b{font-size:clamp(18px,1.8vw,24px)}
+.mq-dir{display:inline-flex;gap:var(--space-xs);align-items:center;margin-top:var(--space-2xs);color:var(--gold);font-weight:700;font-size:15px}
+.mq-dir:hover{color:var(--white)}
+.vision{padding:var(--space-3xl) 0;background:var(--cream)}
+.vision-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-3xl);align-items:center}
+.vision-words{display:flex;flex-direction:column;font-size:clamp(52px,8vw,128px);line-height:.95;letter-spacing:-.035em;color:var(--ink);overflow-wrap:break-word;min-width:0}
+.vision-words span:nth-child(2){color:var(--deep)}
+.vision-words span:nth-child(3){color:var(--teal)}
+.vision-text{display:flex;flex-direction:column;gap:var(--space-lg);border-left:3px solid var(--gold);padding-left:var(--space-lg)}
+.vision-text blockquote p{font-size:clamp(20px,1.8vw,24px);line-height:1.45;font-weight:500;color:var(--ink)}
+.vision-text cite{display:block;margin-top:var(--space-xs);font-style:normal;font-weight:700;color:var(--deep);font-size:15px}
+.vision-lead{color:var(--body);max-width:44ch}
+.pastors{background:var(--sand)}
+.dates{padding:var(--space-2xl) 0}
+.dates-fold summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--space-md);padding:var(--space-md) 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.dates-fold summary::-webkit-details-marker{display:none}.dates-fold summary::after{content:none}
+.dates-fold summary h2{margin:0;font-size:clamp(24px,2.6vw,34px)}
+.df-hint{display:inline-flex;align-items:center;gap:var(--space-xs);font-weight:700;color:var(--deep);white-space:nowrap}
+.df-hint::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform var(--dur-short) var(--ease-out)}
+.dates-fold[open] .df-hint::after{transform:rotate(-135deg) translateY(-1px)}
+.dates-fold[open] .df-hint{font-size:0}.dates-fold[open] .df-hint::before{content:"Hide events";font-size:16px}
+.dates-fold summary:hover .df-hint{color:var(--ink)}
+.dates-fold .date-rows{border-top:0}
+.df-more{padding-top:var(--space-md)}.df-more a{font-weight:700;color:var(--deep);display:inline-flex;gap:var(--space-xs);align-items:center}
+.first-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-xl);align-items:end}
+.first .wrap.first-grid{display:grid}
+.first-actions{display:flex;flex-wrap:wrap;gap:var(--space-sm);align-items:center}
+.first-actions .btn-ghost{color:var(--white)}
+.first-actions p{flex-basis:100%;color:var(--c7)}.first-actions p a{color:var(--white);font-weight:700}
+@media (max-width:900px){
+ .vision-grid,.first-grid{grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}
+}
+@media (prefers-reduced-motion:reduce){.df-hint::after{transition:none}}
+.dates-fold,.dates-fold[open]{border:0;padding:0;background:none;border-radius:0}
+.dates-fold[open] summary::after,.dates-fold summary::after{content:none}
+.mq-dir{display:flex;width:max-content}
+.mq-foot .wrap{align-items:start}.mq-foot .hero-verse{align-self:end}
